@@ -1,0 +1,103 @@
+[16:44:48.951] [MelonLoader.Bootstrap] Using HostFXR Path: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet/host/fxr/6.0.36/libhostfxr.dylib
+[16:44:48.951] [MelonLoader.Bootstrap] Using .NET runtime: '/Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet'
+
+[16:44:49.231] ------------------------------
+[16:44:49.233] MelonLoader v0.7.4 Open-Beta
+[16:44:49.234] OS: Unix 26.6.2
+[16:44:49.234] Hash Code: 0FC474120772E0EA608375475DF066036B869AA97D33A15F445569700FC7BA88
+[16:44:49.234] ------------------------------
+[16:44:49.234] Game Type: Il2cpp
+[16:44:49.234] Game Arch: x86
+[16:44:49.234] ------------------------------
+[16:44:49.234] Command-Line: 
+[16:44:49.234] ------------------------------
+[16:44:49.234] Core::BasePath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo
+[16:44:49.254] Game::BasePath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo
+[16:44:49.254] Game::DataPath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/Resources/Data
+[16:44:49.254] Game::ApplicationPath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app
+[16:44:49.254] Runtime Type: net6
+[16:44:49.334] ------------------------------
+[16:44:49.334] Game Name: Jibbers
+[16:44:49.334] Game Developer: GWorks
+[16:44:49.335] Unity Version: 6000.3.12f1
+[16:44:49.335] Game Version: UNKNOWN
+[16:44:49.335] ------------------------------
+
+[16:44:49.619] GenericMethod::GetMethod shape from export chain: GenericMethodPointer -> using GenericMethod_GetMethod_Hook
+[16:44:49.627] GenericMethod::GetMethod shape from export chain: GenericMethodPointer -> using GenericMethod_GetMethod_Hook
+[16:44:49.746] Preferences Loaded!
+
+[16:44:49.760] Loading UserLibs...
+[16:44:49.762] 0 UserLibs loaded.
+
+[16:44:49.762] Loading Plugins...
+[16:44:49.765] 0 Plugins loaded.
+
+[16:44:50.098] Loading Il2CppAssemblyGenerator...
+[16:44:50.189] [Il2CppAssemblyGenerator] Contacting RemoteAPI...
+[16:44:50.363] [Il2CppAssemblyGenerator] Game Not Found on RemoteAPI Host (https://api.melonloader.com/api/v1/game/jibbers)
+[16:44:50.363] [Il2CppAssemblyGenerator] RemoteAPI.DumperVersion = null
+[16:44:50.363] [Il2CppAssemblyGenerator] RemoteAPI.ObfuscationRegex = null
+[16:44:50.363] [Il2CppAssemblyGenerator] RemoteAPI.MappingURL = null
+[16:44:50.363] [Il2CppAssemblyGenerator] RemoteAPI.MappingFileSHA512 = null
+[16:44:50.369] [Il2CppAssemblyGenerator] Using GameAssembly: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/Frameworks/GameAssembly.dylib
+[16:44:50.369] [Il2CppAssemblyGenerator] Using Cpp2IL Version: 2022.1.0-pre-release.21
+[16:44:50.370] [Il2CppAssemblyGenerator] Using Il2CppInterop Version = 1.5.1-ci.845+f03c8f4ae507d47ea814f3d11d1ec6b0391c1576
+[16:44:50.370] [Il2CppAssemblyGenerator] Using Unity Dependencies Version = 6000.3.12
+[16:44:50.370] [Il2CppAssemblyGenerator] Using Deobfuscation Regex = null
+[16:44:50.370] [Il2CppAssemblyGenerator] Cpp2IL is up to date.
+[16:44:50.371] [Il2CppAssemblyGenerator] Cpp2IL.Plugin.StrippedCodeRegSupport is up to date.
+[16:44:50.371] [Il2CppAssemblyGenerator] UnityDependencies is up to date.
+[16:44:50.371] [Il2CppAssemblyGenerator] Checking GameAssembly...
+[16:44:50.484] [Il2CppAssemblyGenerator] Assembly is up to date. No Generation Needed.
+
+[16:44:50.484] Loading Mods...
+[16:44:50.513] ------------------------------
+[16:44:50.515] Melon Assembly loaded: './Mods/JibbersCore.dll'
+[16:44:50.515] SHA256 Hash: 'FFADFFDF8318A2CC3BD6FF18EFB58CBA9C01216005F92E70241E0668CDFB9D81'
+
+[16:44:50.637] ------------------------------
+[16:44:50.637] JibbersCore v0.1.0
+[16:44:50.637] by silas
+[16:44:50.637] Assembly: JibbersCore.dll
+[16:44:50.637] ------------------------------
+[16:44:50.637] ------------------------------
+[16:44:50.637] 1 Mod loaded.
+
+[16:44:51.399] Class::Init not in symbols, using il2cpp_class_has_references substitute -> 0x1463AF6E4
+[16:44:51.399] Resolved GenericMethod_GetMethod_Hook from export chain -> 0x1463D3A44 (316 bytes)
+[16:44:51.400] Resolved Class_GetFieldDefaultValue_Hook from export chain -> 0x14640D1B8 (300 bytes)
+[16:44:51.401] Resolved Class_FromIl2CppType_Hook from export chain -> 0x146424578 (300 bytes)
+[16:44:51.401] Resolved Class_FromName_Hook from export chain -> 0x146418F80 (844 bytes)
+[16:44:51.435] [Il2CppInterop] Registered mono type MelonLoader.Support.MonoEnumeratorWrapper in il2cpp domain
+[16:44:51.475] Support Module Loaded: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/SupportModules/Il2Cpp.dll
+[16:44:51.496] [JibbersCore] JibbersCore 0.1.0 starting, mods folder: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/JibbersMods
+[16:44:51.502] [JibbersCore] Online guard hooked SteamMatchmaking.CreateLobby
+[16:44:51.507] [JibbersCore] Online guard hooked SteamMatchmaking.JoinLobby
+[16:44:51.510] [JibbersCore] Online guard hooked SteamMatchmaking.LeaveLobby
+[16:44:51.517] [JibbersCore] Online guard hooked SteamUserStats.UploadLeaderboardScore
+[16:44:51.529] [JibbersCore] Found mod broken-test v0.0.1 (code, gameplay) enabled=True
+[16:44:51.531] [JibbersCore] Found mod hello v1.0.0 (code, gameplay) enabled=True
+[16:44:51.535] [ERROR] [JibbersCore] broken-test: failed to load: System.IO.FileNotFoundException: mod dll not found
+File name: '/Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/JibbersMods/broken-test/broken-test.dll'
+   at JibbersCore.ModRegistry.LoadCode(LoadedMod m)
+   at JibbersCore.ModRegistry.LoadAll()
+[16:44:51.535] [Hello_Jibbers] Hello from a Jibbers mod (loaded)
+[16:44:51.536] [Hello_Jibbers] Hello mod enabled
+[16:44:51.536] [JibbersCore] hello: loaded, state=Active
+[16:44:51.536] [JibbersCore] 2 mod(s) found, 1 active, 1 failed
+[16:44:54.275] [Il2CppInterop] Registered mono type MelonLoader.Support.SM_Component in il2cpp domain
+[16:44:54.288] Registered mono icall UnityEngine.Transform::SetAsLastSibling in il2cpp domain
+[16:44:54.290] [JibbersCore] Scene loaded: Startup (0)
+[16:44:54.322] [JibbersCore] Tweak 'Default' baseline: gravity=12 jumpL=0.45..0.7 jumpR=0.45..0.7 onFoot.maxSpeed=3.8 accel=53.6
+[16:44:54.323] [JibbersCore] Tweak 'Easy' baseline: gravity=12 jumpL=0.5..0.8 jumpR=0.5..0.8 onFoot.maxSpeed=3.8 accel=53.6
+[16:44:54.323] [JibbersCore] Tweak 'Default' baseline: gravity=12 jumpL=0.5..0.8 jumpR=0.5..0.8 onFoot.maxSpeed=3.8 accel=53.6
+[16:44:54.324] [Hello_Jibbers] Hello mod saw scene 'Startup'
+[16:45:05.147] [JibbersCore] Scene loaded: MainMenu (2)
+[16:45:05.148] [Hello_Jibbers] Hello mod saw scene 'MainMenu'
+[16:45:08.281] [JibbersCore] Mod menu opened
+[16:45:20.936] [Hello_Jibbers] Hello mod disabled
+[16:45:20.937] [WARNING] [JibbersCore] Online (simulated online session): suspended 1 gameplay mod(s)
+[16:45:27.551] [Hello_Jibbers] Hello mod enabled
+[16:45:27.551] [JibbersCore] Offline (simulated online session ended): resumed 1 mod(s)
+[16:45:29.557] [JibbersCore] Wrote /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/JibbersMods/asset-names.txt

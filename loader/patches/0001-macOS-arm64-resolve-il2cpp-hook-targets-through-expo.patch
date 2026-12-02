@@ -1,0 +1,526 @@
+From 697e0976fedb20efa451d5da86e5478a36d315be Mon Sep 17 00:00:00 2001
+From: silas <silas@localhost>
+Date: Tue, 1 Dec 2026 15:51:52 -0500
+Subject: [PATCH] macOS arm64: resolve il2cpp hook targets through export
+ chains on stripped GameAssembly
+
+- MachOSymbolTable: add LC_FUNCTION_STARTS to code boundaries (stripped builds keep no local symbols)
+- Arm64ExportChains: follow il2cpp_* export thunks to Class::FromName, FromIl2CppType,
+  GetFieldDefaultValue and GenericMethod::GetMethod; Class::Init via il2cpp_class_has_references
+- Use the pointer GenericMethod::GetMethod hook when the 3-param overload was inlined (Jibbers)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Il2CppInteropInjectorHelpersSetupFix.cs   |  10 +
+ .../Il2CppInteropMacOSSymbolHooksFix.cs       | 113 ++++++++---
+ .../MachOParser/Arm64ExportChains.cs          | 176 ++++++++++++++++++
+ .../MachOParser/MachOSymbolTable.cs           |  64 ++++++-
+ 4 files changed, 331 insertions(+), 32 deletions(-)
+ create mode 100644 MelonLoader/NativeUtils/MachOParser/Arm64ExportChains.cs
+
+diff --git a/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropInjectorHelpersSetupFix.cs b/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropInjectorHelpersSetupFix.cs
+index d0329b7..44686eb 100644
+--- a/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropInjectorHelpersSetupFix.cs
++++ b/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropInjectorHelpersSetupFix.cs
+@@ -79,6 +79,16 @@ namespace MelonLoader.Fixes.Il2CppInterop
+                 instructions);
+ #endif
+             
++#if OSX && ARM64
++            // Some Unity 6 builds (e.g. Jibbers) inline the 3-param GetMethod into its callers and keep only
++            // GetMethod(const Il2CppGenericMethod*), which the older hook matches. Il2CppInterop's Setup already
++            // picks the Unity 6 hook for 6000.x, so swap that field for the pointer hook
++            if (UnityInformationHandler.EngineVersion.Major >= 6000 && !Il2CppInteropMacOSSymbolHooksFix.UseUnity6GetMethodHook())
++                return ReplaceField(
++                    "GenericMethodGetMethodHook_Unity6", _injectorType,
++                    "GenericMethodGetMethodHook", _injectorType,
++                    instructions);
++#endif
+             if (!ShouldUseNewHook())
+                 return instructions;
+             
+diff --git a/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropMacOSSymbolHooksFix.cs b/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropMacOSSymbolHooksFix.cs
+index cc428ea..4836420 100644
+--- a/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropMacOSSymbolHooksFix.cs
++++ b/MelonLoader/Fixes/Il2CppInterop/Il2CppInteropMacOSSymbolHooksFix.cs
+@@ -12,25 +12,47 @@ using MelonLoader.NativeUtils.MachOParser;
+ namespace MelonLoader.Fixes.Il2CppInterop
+ {
+     // Il2CppInterop finds the native functions it hooks for class injection by following jumps with its
+-    // x86-only xref scanner, which finds nothing in ARM64 code. GameAssembly on macOS keeps its local
+-    // symbol table, so we resolve those functions by their mangled names instead
++    // x86-only xref scanner, which finds nothing in ARM64 code. We resolve them by their mangled names when
++    // GameAssembly keeps its local symbols, and otherwise (stripped builds such as Jibbers) by following the
++    // exported il2cpp_* wrappers into the internals with Arm64ExportChains
+     internal static class Il2CppInteropMacOSSymbolHooksFix
+     {
+         private const string HooksNamespace = "Il2CppInterop.Runtime.Injection.Hooks.";
++        private const string ClassInitKey = "Class::Init";
++        private const string Unity6GetMethodHook = HooksNamespace + "GenericMethod_GetMethod_Unity6_Hook";
++        private const string PointerGetMethodHook = HooksNamespace + "GenericMethod_GetMethod_Hook";
++
+         private const string ClassInitSymbol = "__ZN6il2cpp2vm5Class4InitEP11Il2CppClass";
++        private const string GetMethod3Symbol = "__ZN6il2cpp8metadata13GenericMethod9GetMethodEPK10MethodInfoPK17Il2CppGenericInstS7_";
+ 
+-        // Hook type -> mangled target. GenericMethod_GetMethod_Hook is deliberately absent: its detour takes
+-        // (Il2CppGenericMethod*, bool), which doesn't match the 1-param GetMethod overload in Unity 6 builds
+-        private static readonly Dictionary<string, string> HookSymbols = new()
++        // Hook type -> (mangled symbol, export-chain fallback)
++        private static readonly Dictionary<string, (string Symbol, Func<IntPtr> Fallback)> Hooks = new()
+         {
+-            [HooksNamespace + "GenericMethod_GetMethod_Unity6_Hook"] = "__ZN6il2cpp8metadata13GenericMethod9GetMethodEPK10MethodInfoPK17Il2CppGenericInstS7_",
+-            [HooksNamespace + "Class_GetFieldDefaultValue_Hook"] = "__ZN6il2cpp2vm5Class20GetFieldDefaultValueEPK9FieldInfoPPK10Il2CppType",
+-            [HooksNamespace + "Class_FromIl2CppType_Hook"] = "__ZN6il2cpp2vm5Class14FromIl2CppTypeEPK10Il2CppTypeb",
+-            [HooksNamespace + "Class_FromName_Hook"] = "__ZN6il2cpp2vm5Class8FromNameEPK11Il2CppImagePKcS6_",
++            [Unity6GetMethodHook] = (GetMethod3Symbol, () => GetMethodFromChain(Arm64ExportChains.GetMethodShape.ThreeParams)),
++            [PointerGetMethodHook] = (null, () => GetMethodFromChain(Arm64ExportChains.GetMethodShape.GenericMethodPointer)),
++            [HooksNamespace + "Class_GetFieldDefaultValue_Hook"] = ("__ZN6il2cpp2vm5Class20GetFieldDefaultValueEPK9FieldInfoPPK10Il2CppType", Arm64ExportChains.ClassGetFieldDefaultValue),
++            [HooksNamespace + "Class_FromIl2CppType_Hook"] = ("__ZN6il2cpp2vm5Class14FromIl2CppTypeEPK10Il2CppTypeb", Arm64ExportChains.ClassFromIl2CppType),
++            [HooksNamespace + "Class_FromName_Hook"] = ("__ZN6il2cpp2vm5Class8FromNameEPK11Il2CppImagePKcS6_", Arm64ExportChains.ClassFromName),
+         };
+ 
+         private static Dictionary<string, IntPtr> _resolved;
+         private static FieldInfo _classInitField;
++        private static Arm64ExportChains.GetMethodShape? _chainShape;
++        private static IntPtr _chainGetMethod;
++
++        // Read by Il2CppInteropInjectorHelpersSetupFix: Unity 6 normally means the 3-param GetMethod hook, but a
++        // build can inline that overload away and keep only GetMethod(const Il2CppGenericMethod*), which the
++        // older GenericMethod_GetMethod_Hook matches
++        internal static bool UseUnity6GetMethodHook()
++        {
++            if (GameAssemblySymbols.Resolve(new[] { GetMethod3Symbol }).ContainsKey(GetMethod3Symbol))
++                return true;
++
++            EnsureChainGetMethod();
++            bool pointer = _chainShape == Arm64ExportChains.GetMethodShape.GenericMethodPointer;
++            MelonLogger.Msg($"GenericMethod::GetMethod shape from export chain: {_chainShape} -> using {(pointer ? "GenericMethod_GetMethod_Hook" : "GenericMethod_GetMethod_Unity6_Hook")}");
++            return !pointer;
++        }
+ 
+         internal static void Install()
+         {
+@@ -56,7 +78,7 @@ namespace MelonLoader.Fixes.Il2CppInterop
+                     new HarmonyMethod(thisType.GetMethod(nameof(Setup_Prefix), BindingFlags.NonPublic | BindingFlags.Static)));
+ 
+                 HarmonyMethod findTargetPrefix = new(thisType.GetMethod(nameof(FindTargetMethod_Prefix), BindingFlags.NonPublic | BindingFlags.Static));
+-                foreach (string hookTypeName in HookSymbols.Keys)
++                foreach (string hookTypeName in Hooks.Keys)
+                 {
+                     Type hookType = runtimeAssembly.GetType(hookTypeName, false);
+                     if (hookType == null)
+@@ -82,32 +104,55 @@ namespace MelonLoader.Fixes.Il2CppInterop
+             if (_classInitField.GetValue(null) != null)
+                 return;
+ 
+-            IntPtr classInit = Resolve(ClassInitSymbol);
++            IntPtr classInit = Resolve(ClassInitKey);
+             if (classInit == IntPtr.Zero)
+                 return;
+ 
+             _classInitField.SetValue(null, Marshal.GetDelegateForFunctionPointer(classInit, _classInitField.FieldType));
+-            MelonDebug.Msg($"Using Class::Init from GameAssembly symbols: 0x{classInit:X}");
++            MelonDebug.Msg($"Using Class::Init: 0x{classInit:X}");
+         }
+ 
+         private static bool FindTargetMethod_Prefix(object __instance, ref IntPtr __result)
+         {
+-            if (!HookSymbols.TryGetValue(__instance.GetType().FullName, out string symbol))
++            string hookType = __instance.GetType().FullName;
++            if (!Hooks.ContainsKey(hookType))
+                 return true;
+ 
+-            IntPtr target = Resolve(symbol);
++            IntPtr target = Resolve(hookType);
+             if (target == IntPtr.Zero)
+                 return true; // fall back to Il2CppInterop's own lookup
+ 
+-            MelonDebug.Msg($"Using {__instance.GetType().Name} target from GameAssembly symbols: 0x{target:X}");
++            MelonDebug.Msg($"Using {__instance.GetType().Name} target: 0x{target:X}");
+             __result = target;
+             return false;
+         }
+ 
+-        private static IntPtr Resolve(string symbol)
++        private static IntPtr Resolve(string key)
+         {
+             _resolved ??= ResolveAll();
+-            return _resolved.TryGetValue(symbol, out IntPtr address) ? address : IntPtr.Zero;
++            return _resolved.TryGetValue(key, out IntPtr address) ? address : IntPtr.Zero;
++        }
++
++        private static void EnsureChainGetMethod()
++        {
++            if (_chainShape.HasValue)
++                return;
++            try
++            {
++                _chainGetMethod = Arm64ExportChains.GenericMethodGetMethod(out var shape);
++                _chainShape = shape;
++            }
++            catch (Exception e)
++            {
++                MelonLogger.Error("Failed to follow il2cpp_object_get_virtual_method to GenericMethod::GetMethod", e);
++                _chainShape = Arm64ExportChains.GetMethodShape.None;
++            }
++        }
++
++        private static IntPtr GetMethodFromChain(Arm64ExportChains.GetMethodShape wanted)
++        {
++            EnsureChainGetMethod();
++            return _chainShape == wanted ? _chainGetMethod : IntPtr.Zero;
+         }
+ 
+         private static Dictionary<string, IntPtr> ResolveAll()
+@@ -115,22 +160,32 @@ namespace MelonLoader.Fixes.Il2CppInterop
+             var resolved = new Dictionary<string, IntPtr>();
+             try
+             {
+-                Dictionary<string, IntPtr> addresses = GameAssemblySymbols.Resolve(HookSymbols.Values.Append(ClassInitSymbol).ToList());
++                var symbols = Hooks.Values.Select(x => x.Symbol).Where(x => x != null).Append(ClassInitSymbol).ToList();
++                Dictionary<string, IntPtr> addresses = GameAssemblySymbols.Resolve(symbols);
+ 
+                 // Class::Init is only called, never patched, so it doesn't need to be a patchable function
+                 if (addresses.TryGetValue(ClassInitSymbol, out IntPtr classInit))
++                    MelonLogger.Msg($"Resolved Class::Init from symbols -> 0x{classInit:X}");
++                else
+                 {
+-                    resolved[ClassInitSymbol] = classInit;
+-                    MelonDebug.Msg($"Resolved {ClassInitSymbol} -> 0x{classInit:X}");
++                    classInit = Arm64ExportChains.ClassInitSubstitute();
++                    MelonLogger.Msg($"Class::Init not in symbols, using il2cpp_class_has_references substitute -> 0x{classInit:X}");
+                 }
+-                else
+-                    MelonLogger.Warning($"{ClassInitSymbol} not found in GameAssembly's symbol table, falling back to Il2CppInterop's lookup");
++                if (classInit != IntPtr.Zero)
++                    resolved[ClassInitKey] = classInit;
+ 
+-                foreach (string symbol in HookSymbols.Values)
++                foreach (var (hookType, (symbol, fallback)) in Hooks)
+                 {
+-                    if (!addresses.TryGetValue(symbol, out IntPtr address))
++                    string name = hookType.Substring(HooksNamespace.Length);
++                    string source = "symbols";
++                    if (symbol == null || !addresses.TryGetValue(symbol, out IntPtr address))
++                    {
++                        address = fallback();
++                        source = "export chain";
++                    }
++                    if (address == IntPtr.Zero)
+                     {
+-                        MelonLogger.Warning($"{symbol} not found in GameAssembly's symbol table, falling back to Il2CppInterop's lookup");
++                        MelonDebug.Msg($"{name}: no target from symbols or export chain");
+                         continue;
+                     }
+ 
+@@ -138,15 +193,13 @@ namespace MelonLoader.Fixes.Il2CppInterop
+                     if (target == IntPtr.Zero)
+                         continue;
+ 
+-                    resolved[symbol] = target;
+-                    MelonDebug.Msg(target == address
+-                        ? $"Resolved {symbol} -> 0x{address:X}"
+-                        : $"Resolved {symbol} -> 0x{address:X} (branch thunk, using its target 0x{target:X})");
++                    resolved[hookType] = target;
++                    MelonLogger.Msg($"Resolved {name} from {source} -> 0x{target:X} ({GameAssemblySymbols.GetSpaceBeforeNextFunction(target)} bytes)");
+                 }
+             }
+             catch (Exception e)
+             {
+-                MelonLogger.Error("Failed to resolve Il2CppInterop hook targets from GameAssembly's symbol table", e);
++                MelonLogger.Error("Failed to resolve Il2CppInterop hook targets", e);
+             }
+             return resolved;
+         }
+diff --git a/MelonLoader/NativeUtils/MachOParser/Arm64ExportChains.cs b/MelonLoader/NativeUtils/MachOParser/Arm64ExportChains.cs
+new file mode 100644
+index 0000000..655c7a1
+--- /dev/null
++++ b/MelonLoader/NativeUtils/MachOParser/Arm64ExportChains.cs
+@@ -0,0 +1,176 @@
++#if OSX && ARM64 && NET6_0_OR_GREATER
++using System;
++using System.Collections.Generic;
++using System.Runtime.InteropServices;
++using MelonLoader.Utils;
++
++namespace MelonLoader.NativeUtils.MachOParser
++{
++    // Finds IL2CPP's internal functions through the exported il2cpp_* API when GameAssembly's local symbols were
++    // stripped (Jibbers and most shipped Unity 6 macOS builds). The exports are thin wrappers that tail-call the
++    // internals, so decoding a few arm64 branches from them reaches the same functions Il2CppInterop's x86 xref
++    // scanner finds on Windows. Function sizes come from LC_FUNCTION_STARTS (see MachOSymbolTable).
++    internal static unsafe class Arm64ExportChains
++    {
++        private const int MaxThunkInstructions = 4;
++        private const int MaxThunkHops = 3;
++
++        internal enum GetMethodShape { None, ThreeParams, GenericMethodPointer }
++
++        // Class::FromName <- il2cpp_class_from_name: b Class::FromName (may go through a second b-only thunk)
++        internal static IntPtr ClassFromName() => FollowThunks(Export("il2cpp_class_from_name"));
++
++        // Class::FromIl2CppType <- il2cpp_class_from_il2cpp_type: mov w1, #1; b Class::FromIl2CppType
++        internal static IntPtr ClassFromIl2CppType() => FollowThunks(Export("il2cpp_class_from_il2cpp_type"));
++
++        // Class::Init is only ever called, never hooked. Il2CppInterop itself falls back to this export, which runs
++        // Class::Init on its argument before reading the class, when it can't find Class::Init
++        internal static IntPtr ClassInitSubstitute() => Export("il2cpp_class_has_references");
++
++        // Class::GetFieldDefaultValue <- il2cpp_field_static_get_value -> Field::StaticGetValueInternal. Inside it,
++        // a literal field (FIELD_ATTRIBUTE_LITERAL, bit 6 of the type's attrs) branches with tbnz #6 to a block whose
++        // first call is Class::GetFieldDefaultValue(field, &type)
++        internal static IntPtr ClassGetFieldDefaultValue()
++        {
++            IntPtr internalFn = FollowThunks(Export("il2cpp_field_static_get_value"));
++            if (internalFn == IntPtr.Zero)
++                return IntPtr.Zero;
++
++            foreach (var (at, insn) in Instructions(internalFn))
++            {
++                // TBNZ: b5 011011 1 b40 imm14 Rt
++                if ((insn & 0x7F000000) != 0x37000000)
++                    continue;
++                uint bit = ((insn >> 31) << 5) | ((insn >> 19) & 0x1F);
++                if (bit != 6)
++                    continue;
++
++                long offset = SignExtend((insn >> 5) & 0x3FFF, 14) * 4;
++                IntPtr literalBlock = at + (nint)offset;
++                foreach (var (blockAt, blockInsn) in Instructions(internalFn))
++                {
++                    if ((long)blockAt < (long)literalBlock)
++                        continue;
++                    if (IsBl(blockInsn))
++                        return BranchTarget(blockAt, blockInsn);
++                }
++                return IntPtr.Zero;
++            }
++            return IntPtr.Zero;
++        }
++
++        // GenericMethod::GetMethod <- il2cpp_object_get_virtual_method -> Object::GetVirtualMethod, whose tail call
++        // (b) is Object::GetGenericVirtualMethod. Unity 6 has two shapes for what that calls last:
++        //   - GetMethod(methodDefinition, classInst, methodInst): x0 passes straight through (the BTD6 build)
++        //   - GetMethod(const Il2CppGenericMethod*): x0 = a struct built on the stack, add x0, sp, #n (Jibbers)
++        internal static IntPtr GenericMethodGetMethod(out GetMethodShape shape)
++        {
++            shape = GetMethodShape.None;
++            IntPtr getVirtualMethod = FollowThunks(Export("il2cpp_object_get_virtual_method"));
++            if (getVirtualMethod == IntPtr.Zero)
++                return IntPtr.Zero;
++
++            IntPtr getGenericVirtualMethod = IntPtr.Zero;
++            foreach (var (at, insn) in Instructions(getVirtualMethod))
++            {
++                if (IsB(insn) && !IsInside(getVirtualMethod, BranchTarget(at, insn)))
++                    getGenericVirtualMethod = BranchTarget(at, insn);
++            }
++            if (getGenericVirtualMethod == IntPtr.Zero)
++                return IntPtr.Zero;
++
++            IntPtr target = IntPtr.Zero;
++            uint previous = 0, beforeCall = 0;
++            foreach (var (at, insn) in Instructions(getGenericVirtualMethod))
++            {
++                if ((IsB(insn) || IsBl(insn)) && !IsInside(getGenericVirtualMethod, BranchTarget(at, insn)))
++                {
++                    target = BranchTarget(at, insn);
++                    beforeCall = previous;
++                }
++                previous = insn;
++            }
++            if (target == IntPtr.Zero)
++                return IntPtr.Zero;
++
++            // ADD (immediate, 64-bit) x0, sp, #imm
++            shape = (beforeCall & 0xFF8003FF) == 0x910003E0 ? GetMethodShape.GenericMethodPointer : GetMethodShape.ThreeParams;
++            return target;
++        }
++
++        private static IntPtr Export(string name)
++        {
++            IntPtr handle = System.Runtime.InteropServices.NativeLibrary.Load(MelonEnvironment.Il2CppGameAssemblyPath);
++            try
++            {
++                return System.Runtime.InteropServices.NativeLibrary.TryGetExport(handle, name, out IntPtr address) ? address : IntPtr.Zero;
++            }
++            finally
++            {
++                System.Runtime.InteropServices.NativeLibrary.Free(handle);
++            }
++        }
++
++        // Skips a few argument-setup instructions and follows an unconditional b, up to MaxThunkHops times
++        private static IntPtr FollowThunks(IntPtr address)
++        {
++            if (address == IntPtr.Zero)
++                return IntPtr.Zero;
++
++            for (int hop = 0; hop < MaxThunkHops; hop++)
++            {
++                IntPtr next = IntPtr.Zero;
++                for (int i = 0; i < MaxThunkInstructions; i++)
++                {
++                    uint insn = *(uint*)(address + i * 4);
++                    if (IsB(insn))
++                    {
++                        next = BranchTarget(address + i * 4, insn);
++                        break;
++                    }
++                    if (IsBl(insn) || IsRet(insn) || !IsArgumentSetup(insn))
++                        break;
++                }
++                if (next == IntPtr.Zero)
++                    break;
++                address = next;
++            }
++            return address;
++        }
++
++        // mov/movz/movn/orr into an argument register: the only things il2cpp's API wrappers do before tail-calling
++        private static bool IsArgumentSetup(uint insn)
++            => (insn & 0x7F800000) == 0x52800000  // MOVZ
++            || (insn & 0x7F800000) == 0x12800000  // MOVN
++            || (insn & 0x7F200000) == 0x2A000000; // ORR (shifted register), i.e. mov xd, xm
++
++        private static IEnumerable<(IntPtr At, uint Insn)> Instructions(IntPtr function)
++        {
++            long size = GameAssemblySymbols.GetSpaceBeforeNextFunction(function);
++            if (size <= 0)
++                yield break;
++            for (long offset = 0; offset + 4 <= size; offset += 4)
++                yield return (function + (nint)offset, (uint)Marshal.ReadInt32(function + (nint)offset));
++        }
++
++        private static bool IsInside(IntPtr function, IntPtr address)
++        {
++            long size = GameAssemblySymbols.GetSpaceBeforeNextFunction(function);
++            return (long)address >= (long)function && (long)address < (long)function + size;
++        }
++
++        private static bool IsB(uint insn) => (insn & 0xFC000000) == 0x14000000;
++        private static bool IsBl(uint insn) => (insn & 0xFC000000) == 0x94000000;
++        private static bool IsRet(uint insn) => (insn & 0xFFFFFC1F) == 0xD65F0000;
++
++        private static IntPtr BranchTarget(IntPtr at, uint insn)
++            => at + (nint)(SignExtend(insn & 0x03FFFFFF, 26) * 4);
++
++        private static long SignExtend(uint value, int bits)
++        {
++            int shift = 64 - bits;
++            return ((long)value << shift) >> shift;
++        }
++    }
++}
++#endif
+diff --git a/MelonLoader/NativeUtils/MachOParser/MachOSymbolTable.cs b/MelonLoader/NativeUtils/MachOParser/MachOSymbolTable.cs
+index 842b793..de765a3 100644
+--- a/MelonLoader/NativeUtils/MachOParser/MachOSymbolTable.cs
++++ b/MelonLoader/NativeUtils/MachOParser/MachOSymbolTable.cs
+@@ -18,6 +18,8 @@ namespace MelonLoader.NativeUtils.MachOParser
+         private const uint FAT_MAGIC = 0xCAFEBABE;
+         private const uint LC_SYMTAB = 0x2;
+         private const uint LC_SEGMENT_64 = 0x19;
++        private const uint LC_FUNCTION_STARTS = 0x26;
++        private const int LinkeditDataCommandSize = 16;
+         private const int CPU_TYPE_ARM64 = 0x0100000C;
+         private const int CPU_TYPE_X86_64 = 0x01000007;
+         private const byte N_STAB = 0xE0;
+@@ -92,12 +94,68 @@ namespace MelonLoader.NativeUtils.MachOParser
+                     if (IsDefinedInSection(nlist) && codeOrdinals[nlist[5]])
+                         boundaries.Add(*(ulong*)(nlist + 8));
+                 }
++
++                // Stripped builds (e.g. Jibbers) keep only exported symbols, which would make every function look
++                // as large as the gap to the next export. LC_FUNCTION_STARTS survives stripping and lists them all
++                AddFunctionStarts(image, boundaries);
+             });
+ 
+             boundaries.Sort();
+             return boundaries.ToArray();
+         }
+ 
++        // LC_FUNCTION_STARTS: ULEB128 deltas, the first one relative to the __TEXT segment's vmaddr, ending at a 0
++        private static unsafe void AddFunctionStarts(MachOImage image, List<ulong> boundaries)
++        {
++            byte* cmd = FindLoadCommand(image.Header, image.CommandsEnd, LC_FUNCTION_STARTS, LinkeditDataCommandSize);
++            if (cmd == null || !TryGetTextVmAddr(image, out ulong address))
++                return;
++
++            uint dataOffset = *(uint*)(cmd + 8);
++            uint dataSize = *(uint*)(cmd + 12);
++            if (!FitsWithin(dataOffset, dataSize, image.Length))
++                return;
++
++            byte* p = image.Header + dataOffset;
++            byte* end = p + dataSize;
++            while (p < end)
++            {
++                ulong delta = 0;
++                int shift = 0;
++                byte b;
++                do
++                {
++                    if (p >= end || shift > 63)
++                        return;
++                    b = *p++;
++                    delta |= (ulong)(b & 0x7F) << shift;
++                    shift += 7;
++                } while ((b & 0x80) != 0);
++
++                if (delta == 0)
++                    break;
++                address += delta;
++                boundaries.Add(address);
++            }
++        }
++
++        private static unsafe bool TryGetTextVmAddr(MachOImage image, out ulong vmaddr)
++        {
++            vmaddr = 0;
++            uint ncmds = *(uint*)(image.Header + 16);
++            byte* cmd = image.Header + MachHeader64Size;
++            for (uint i = 0; i < ncmds && TryGetCommandSize(cmd, image.CommandsEnd, out uint cmdSize); i++)
++            {
++                if (*(uint*)cmd == LC_SEGMENT_64 && cmdSize >= SegmentCommand64Size && FixedName(cmd + 8) == "__TEXT")
++                {
++                    vmaddr = *(ulong*)(cmd + 24);
++                    return true;
++                }
++                cmd += cmdSize;
++            }
++            return false;
++        }
++
+         // Returns the name of a symbol defined at exactly this address, or null. Scans the whole table, so it's
+         // meant for diagnostics rather than hot paths
+         internal static unsafe string FindSymbolName(string imagePath, ulong address)
+@@ -132,12 +190,14 @@ namespace MelonLoader.NativeUtils.MachOParser
+             public readonly byte* CommandsEnd;
+             public readonly byte* Symbols;
+             public readonly uint SymbolCount;
++            public readonly ulong Length;
+             private readonly byte* _strings;
+             private readonly uint _stringsSize;
+ 
+-            public MachOImage(byte* header, byte* commandsEnd, byte* symbols, uint symbolCount, byte* strings, uint stringsSize)
++            public MachOImage(byte* header, ulong length, byte* commandsEnd, byte* symbols, uint symbolCount, byte* strings, uint stringsSize)
+             {
+                 Header = header;
++                Length = length;
+                 CommandsEnd = commandsEnd;
+                 Symbols = symbols;
+                 SymbolCount = symbolCount;
+@@ -206,7 +266,7 @@ namespace MelonLoader.NativeUtils.MachOParser
+             if (!FitsWithin(symbolsOffset, (ulong)symbolCount * Nlist64Size, length) || !FitsWithin(stringsOffset, stringsSize, length))
+                 return false;
+ 
+-            image = new MachOImage(header, commandsEnd, header + symbolsOffset, symbolCount, header + stringsOffset, stringsSize);
++            image = new MachOImage(header, length, commandsEnd, header + symbolsOffset, symbolCount, header + stringsOffset, stringsSize);
+             return true;
+         }
+ 
+-- 
+2.54.0 (Apple Git-157)
+

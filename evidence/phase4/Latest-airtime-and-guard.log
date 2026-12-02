@@ -1,0 +1,150 @@
+[17:18:22.753] [MelonLoader.Bootstrap] Using HostFXR Path: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet/host/fxr/6.0.36/libhostfxr.dylib
+[17:18:22.753] [MelonLoader.Bootstrap] Using .NET runtime: '/Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet'
+
+[17:18:23.236] ------------------------------
+[17:18:23.240] MelonLoader v0.7.4 Open-Beta
+[17:18:23.241] OS: Unix 26.6.2
+[17:18:23.241] Hash Code: 0FC474120772E0EA608375475DF066036B869AA97D33A15F445569700FC7BA88
+[17:18:23.241] ------------------------------
+[17:18:23.241] Game Type: Il2cpp
+[17:18:23.242] Game Arch: x86
+[17:18:23.242] ------------------------------
+[17:18:23.242] Command-Line: 
+[17:18:23.242] ------------------------------
+[17:18:23.242] Core::BasePath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo
+[17:18:23.277] Game::BasePath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo
+[17:18:23.278] Game::DataPath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/Resources/Data
+[17:18:23.278] Game::ApplicationPath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app
+[17:18:23.278] Runtime Type: net6
+[17:18:23.409] ------------------------------
+[17:18:23.409] Game Name: Jibbers
+[17:18:23.409] Game Developer: GWorks
+[17:18:23.412] Unity Version: 6000.3.12f1
+[17:18:23.412] Game Version: UNKNOWN
+[17:18:23.412] ------------------------------
+
+[17:18:23.816] GenericMethod::GetMethod shape from export chain: GenericMethodPointer -> using GenericMethod_GetMethod_Hook
+[17:18:23.826] GenericMethod::GetMethod shape from export chain: GenericMethodPointer -> using GenericMethod_GetMethod_Hook
+[17:18:23.967] Preferences Loaded!
+
+[17:18:23.983] Loading UserLibs...
+[17:18:23.985] 0 UserLibs loaded.
+
+[17:18:23.985] Loading Plugins...
+[17:18:23.989] 0 Plugins loaded.
+
+[17:18:24.347] Loading Il2CppAssemblyGenerator...
+[17:18:24.433] [Il2CppAssemblyGenerator] Contacting RemoteAPI...
+[17:18:24.648] [Il2CppAssemblyGenerator] Game Not Found on RemoteAPI Host (https://api.melonloader.com/api/v1/game/jibbers)
+[17:18:24.648] [Il2CppAssemblyGenerator] RemoteAPI.DumperVersion = null
+[17:18:24.648] [Il2CppAssemblyGenerator] RemoteAPI.ObfuscationRegex = null
+[17:18:24.648] [Il2CppAssemblyGenerator] RemoteAPI.MappingURL = null
+[17:18:24.648] [Il2CppAssemblyGenerator] RemoteAPI.MappingFileSHA512 = null
+[17:18:24.655] [Il2CppAssemblyGenerator] Using GameAssembly: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/Frameworks/GameAssembly.dylib
+[17:18:24.655] [Il2CppAssemblyGenerator] Using Cpp2IL Version: 2022.1.0-pre-release.21
+[17:18:24.655] [Il2CppAssemblyGenerator] Using Il2CppInterop Version = 1.5.1-ci.845+f03c8f4ae507d47ea814f3d11d1ec6b0391c1576
+[17:18:24.655] [Il2CppAssemblyGenerator] Using Unity Dependencies Version = 6000.3.12
+[17:18:24.655] [Il2CppAssemblyGenerator] Using Deobfuscation Regex = null
+[17:18:24.656] [Il2CppAssemblyGenerator] Cpp2IL is up to date.
+[17:18:24.657] [Il2CppAssemblyGenerator] Cpp2IL.Plugin.StrippedCodeRegSupport is up to date.
+[17:18:24.657] [Il2CppAssemblyGenerator] UnityDependencies is up to date.
+[17:18:24.658] [Il2CppAssemblyGenerator] Checking GameAssembly...
+[17:18:24.804] [Il2CppAssemblyGenerator] Assembly is up to date. No Generation Needed.
+
+[17:18:24.804] Loading Mods...
+[17:18:24.844] ------------------------------
+[17:18:24.846] Melon Assembly loaded: './Mods/JibbersCore.dll'
+[17:18:24.846] SHA256 Hash: '039F58D35353E0E950C138EDA7EA499751F675FC0C18EC17791C91DAC77D0F33'
+
+[17:18:25.031] ------------------------------
+[17:18:25.032] JibbersCore v0.1.0
+[17:18:25.032] by silas
+[17:18:25.032] Assembly: JibbersCore.dll
+[17:18:25.032] ------------------------------
+[17:18:25.032] ------------------------------
+[17:18:25.032] 1 Mod loaded.
+
+[17:18:25.835] Class::Init not in symbols, using il2cpp_class_has_references substitute -> 0x149C6F6E4
+[17:18:25.835] Resolved GenericMethod_GetMethod_Hook from export chain -> 0x149C93A44 (316 bytes)
+[17:18:25.836] Resolved Class_GetFieldDefaultValue_Hook from export chain -> 0x149CCD1B8 (300 bytes)
+[17:18:25.837] Resolved Class_FromIl2CppType_Hook from export chain -> 0x149CE4578 (300 bytes)
+[17:18:25.837] Resolved Class_FromName_Hook from export chain -> 0x149CD8F80 (844 bytes)
+[17:18:25.872] [Il2CppInterop] Registered mono type MelonLoader.Support.MonoEnumeratorWrapper in il2cpp domain
+[17:18:25.914] Support Module Loaded: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/SupportModules/Il2Cpp.dll
+[17:18:25.935] [JibbersCore] JibbersCore 0.1.0 starting, mods folder: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/JibbersMods
+[17:18:25.939] [JibbersCore] Online guard hooked SteamMatchmaking.CreateLobby
+[17:18:25.946] [JibbersCore] Online guard hooked SteamMatchmaking.JoinLobby
+[17:18:25.950] [JibbersCore] Online guard hooked SteamMatchmaking.LeaveLobby
+[17:18:25.955] [JibbersCore] Online guard hooked SteamUserStats.UploadLeaderboardScore
+[17:18:25.972] [JibbersCore] Found mod candysnow v1.0.0 (assets, online-safe) enabled=True
+[17:18:25.973] [JibbersCore] Found mod hello v1.0.0 (code, gameplay) enabled=False
+[17:18:25.973] [JibbersCore] Found mod lowgravity v1.2.0 (code, gameplay) enabled=True
+[17:18:25.979] [JibbersCore] candysnow: 1 texture override(s), 0 color override(s)
+[17:18:25.999] [JibbersCore] Asset overrides applied: 0 texture slot(s) replaced, 0 color(s) set
+[17:18:25.999] [JibbersCore] candysnow: loaded, state=Active
+[17:18:26.000] [Hello_Jibbers] Hello from a Jibbers mod (loaded)
+[17:18:26.000] [JibbersCore] hello: loaded, state=Disabled
+[17:18:26.005] [Low_Gravity] Settings: gravity x1, jump x1.5, speed x1.5, moon jump False
+[17:18:26.009] [Low_Gravity] Before: Tweak gravity=n/a, MuJoCo gravity z=NaN
+[17:18:26.017] [JibbersCore] lowgravity: loaded, state=Active
+[17:18:26.017] [JibbersCore] 3 mod(s) found, 2 active, 0 failed
+[17:18:28.854] [Il2CppInterop] Registered mono type MelonLoader.Support.SM_Component in il2cpp domain
+[17:18:28.866] Registered mono icall UnityEngine.Transform::SetAsLastSibling in il2cpp domain
+[17:18:28.869] [JibbersCore] Scene loaded: Startup (0)
+[17:18:28.873] [JibbersCore] Asset overrides applied: 0 texture slot(s) replaced, 0 color(s) set
+[17:18:28.973] [JibbersCore] JibbersRider: trick state at RagdollController._moi_k__BackingField.nes
+[17:18:28.976] [Low_Gravity] After: Tweak gravity=12, MuJoCo gravity z=NaN (effective x1)
+[17:18:42.527] [JibbersCore] Scene loaded: MainMenu (2)
+[17:18:42.551] [JibbersCore] Asset overrides applied: 6 texture slot(s) replaced, 0 color(s) set
+[17:18:42.564] [Low_Gravity] After: Tweak gravity=n/a, MuJoCo gravity z=NaN (effective x1)
+[17:18:47.586] [JibbersCore] Scene loaded: LoadingScreen (4)
+[17:18:47.589] [JibbersCore] Asset overrides applied: 0 texture slot(s) replaced, 0 color(s) set
+[17:18:47.601] [Low_Gravity] After: Tweak gravity=n/a, MuJoCo gravity z=NaN (effective x1)
+[17:18:48.810] [JibbersCore] Scene loaded: Main (3)
+[17:18:48.813] [JibbersCore] Asset overrides applied: 2 texture slot(s) replaced, 0 color(s) set
+[17:18:49.855] [Low_Gravity] After: Tweak gravity=n/a, MuJoCo gravity z=-10.5 (effective x1)
+[17:18:49.916] [JibbersCore] MuJoCo model 0x70DCAA400 baseline gravity: (0, 0, -10.5)
+[17:18:54.504] [Low_Gravity] Jump: airtime 0.92 s, peak +5.14 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:18:58.521] [Low_Gravity] Jump: airtime 0.89 s, peak +0.73 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:00.394] [Low_Gravity] Jump: airtime 1.27 s, peak +0.03 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:06.004] [Low_Gravity] Jump: airtime 0.36 s, peak +21.67 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:09.886] [Low_Gravity] Jump: airtime 0.91 s, peak +0.86 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:11.785] [Low_Gravity] Jump: airtime 1.23 s, peak +0.01 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:17.456] [Low_Gravity] Jump: airtime 0.82 s, peak +21.07 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:21.293] [Low_Gravity] Jump: airtime 0.91 s, peak +0.85 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:23.148] [Low_Gravity] Jump: airtime 1.27 s, peak +0.02 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:30.122] [Low_Gravity] Jump: airtime 1.61 s, peak +0.04 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:35.996] [Low_Gravity] Jump: airtime 1.41 s, peak +0.02 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:39.250] [JibbersCore] Mod menu opened
+[17:19:42.612] [Low_Gravity] Jump: airtime 1.75 s, peak +0.04 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:43.610] [Low_Gravity] Jump: airtime 0.66 s, peak +0.00 m above takeoff (gravity x1.00, MuJoCo g.z -10.50)
+[17:19:45.850] [JibbersCore] MuJoCo gravity z -10.5 -> -1.575 (x0.15)
+[17:19:45.854] [Low_Gravity] After: Tweak gravity=n/a, MuJoCo gravity z=-1.575 (effective x0.15)
+[17:19:46.957] [Low_Gravity] Jump: airtime 1.13 s, peak +0.38 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:19:47.667] [JibbersCore] Mod menu closed
+[17:19:50.071] [Low_Gravity] Jump: airtime 1.51 s, peak +69.68 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:19:51.696] [Low_Gravity] Jump: airtime 0.28 s, peak +0.27 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:04.820] [Low_Gravity] Jump: airtime 9.05 s, peak +4.90 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:06.689] [Low_Gravity] Jump: airtime 0.60 s, peak +34.88 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:21.533] [Low_Gravity] Jump: airtime 9.31 s, peak +5.28 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:23.108] [Low_Gravity] Jump: airtime 0.60 s, peak +34.34 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:35.018] [Low_Gravity] Jump: airtime 9.21 s, peak +5.08 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:35.481] [Low_Gravity] Jump: airtime 0.34 s, peak +0.00 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:45.105] [Low_Gravity] Jump: airtime 7.34 s, peak +3.54 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:51.252] [Low_Gravity] Jump: airtime 5.88 s, peak +0.74 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:52.015] [Low_Gravity] Jump: airtime 0.57 s, peak +0.28 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:53.441] [Low_Gravity] Jump: airtime 1.32 s, peak +1.48 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:53.529] [JibbersCore] Mod menu opened
+[17:20:55.827] [Low_Gravity] Jump: airtime 2.18 s, peak +0.59 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:56.362] [Low_Gravity] Jump: airtime 0.43 s, peak +0.11 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:20:59.098] [JibbersCore] MuJoCo gravity z -1.575 -> -10.5 (x1)
+[17:20:59.099] [Low_Gravity] Restored: Tweak gravity=n/a, MuJoCo gravity z=-10.5
+[17:20:59.100] [WARNING] [JibbersCore] Online (simulated online session): suspended 1 gameplay mod(s)
+[17:21:06.731] [Low_Gravity] Before: Tweak gravity=n/a, MuJoCo gravity z=-10.5
+[17:21:06.734] [JibbersCore] MuJoCo gravity z -10.5 -> -1.575 (x0.15)
+[17:21:06.734] [JibbersCore] Offline (simulated online session ended): resumed 1 mod(s)
+[17:21:06.735] [Low_Gravity] Jump: airtime 2.42 s, peak +0.00 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:21:06.736] [Low_Gravity] After: Tweak gravity=n/a, MuJoCo gravity z=-1.575 (effective x0.15)
+[17:21:07.355] [Low_Gravity] Jump: airtime 0.52 s, peak +0.00 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:21:08.457] [Low_Gravity] Jump: airtime 0.26 s, peak +0.26 m above takeoff (gravity x0.15, MuJoCo g.z -1.58)
+[17:21:09.887] [JibbersCore] Mod menu closed

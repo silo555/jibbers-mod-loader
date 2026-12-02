@@ -1,0 +1,11 @@
+{
+  "id": "lowgravity",
+  "name": "Low Gravity",
+  "version": "1.2.1",
+  "author": "silas",
+  "description": "Lower gravity, stronger jumps and faster walking, with a moon-jump switch. Tune it in the F1 menu. Logs each jump's airtime and height. Offline only.",
+  "gameVersion": "0.5.2",
+  "dependencies": [],
+  "type": "code",
+  "onlineSafe": false
+}

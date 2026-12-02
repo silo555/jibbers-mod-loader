@@ -1,0 +1,11 @@
+{
+  "id": "hello",
+  "name": "Hello Jibbers",
+  "version": "1.0.0",
+  "author": "silas",
+  "description": "Example mod: logs its lifecycle and shows a frame counter in the F1 menu.",
+  "gameVersion": "0.5.2",
+  "dependencies": [],
+  "type": "code",
+  "onlineSafe": false
+}

@@ -1,0 +1,14 @@
+backup/
+downloads/
+loader/MelonLoader/
+**/bin/
+**/obj/
+*.out
+.DS_Store
+tools/*.dump.txt
+last-run.out
+run*.out
+first-launch.out
+dist/
+manager/.build/
+index/packages/

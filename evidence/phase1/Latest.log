@@ -1,0 +1,164 @@
+[15:30:38.219] [BS DEBUG] Opening stream to cached log
+[15:30:38.219] [BS DEBUG] Attaching Symbol Redirect...
+[15:30:38.219] [BS DEBUG] Symbol Redirect Attached!
+[15:30:38.455] [BS DEBUG] Initializing Runtime
+[15:30:38.455] [BS DEBUG] Redirecting il2cpp_init
+[15:30:38.455] [BS DEBUG] Redirecting il2cpp_runtime_invoke
+[15:30:38.472] [BS DEBUG] In init detour
+[15:30:38.563] [BS DEBUG] Attempting to load hostfxr using .NET runtime from: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/MacOS/dotnet
+[15:30:38.563] [BS DEBUG] Attempting to load hostfxr using .NET runtime from: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/dotnet
+[15:30:38.563] [BS DEBUG] Attempting to load hostfxr using .NET runtime from: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet
+[15:30:38.564] [BS DEBUG] Attempting to use HostFXR Path: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet/host/fxr/6.0.36/libhostfxr.dylib
+[15:30:38.565] [MelonLoader.Bootstrap] Using HostFXR Path: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet/host/fxr/6.0.36/libhostfxr.dylib
+[15:30:38.565] [MelonLoader.Bootstrap] Using .NET runtime: '/Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/dotnet'
+[15:30:38.565] [BS DEBUG] Initializing domain
+[15:30:38.570] [BS DEBUG] Loading NativeHost assembly
+[15:30:38.627] [BS DEBUG] Invoking NativeHost entry
+
+[15:30:38.926] ------------------------------
+[15:30:38.928] MelonLoader v0.7.4 Open-Beta
+[15:30:38.929] OS: Unix 26.6.2
+[15:30:38.929] Hash Code: 0FC474120772E0EA608375475DF066036B869AA97D33A15F445569700FC7BA88
+[15:30:38.929] ------------------------------
+[15:30:38.929] Game Type: Il2cpp
+[15:30:38.929] Game Arch: x86
+[15:30:38.929] ------------------------------
+[15:30:38.929] Command-Line: 
+[15:30:38.929] ------------------------------
+[15:30:38.930] Core::BasePath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo
+[15:30:38.950] Game::BasePath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo
+[15:30:38.950] Game::DataPath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/Resources/Data
+[15:30:38.950] Game::ApplicationPath = /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app
+[15:30:38.950] Runtime Type: net6
+[15:30:39.036] [ERROR] [DEBUG] System.IO.EndOfStreamException: Unable to read beyond the end of the stream.
+   at System.IO.BinaryReader.InternalRead(Int32 numBytes)
+   at AssetsTools.NET.AssetsFileReader.ReadInt32()
+   at AssetsTools.NET.AssetTypeTemplateField.ReadType(AssetsFileReader reader, AssetTypeValueField valueField, RefTypeManager refMan)
+   at AssetsTools.NET.AssetTypeTemplateField.ReadType(AssetsFileReader reader, AssetTypeValueField valueField, RefTypeManager refMan)
+   at AssetsTools.NET.AssetTypeTemplateField.ReadType(AssetsFileReader reader, AssetTypeValueField valueField, RefTypeManager refMan)
+   at AssetsTools.NET.AssetTypeTemplateField.ReadType(AssetsFileReader reader, AssetTypeValueField valueField, RefTypeManager refMan)
+   at AssetsTools.NET.AssetTypeTemplateField.MakeValue(AssetsFileReader reader, RefTypeManager refMan)
+   at AssetsTools.NET.Extra.AssetsManager.GetBaseField(AssetsFileInstance inst, AssetFileInfo info, AssetReadFlags readFlags)
+   at MelonLoader.InternalUtils.UnityInformationHandler.ReadGameInfo(AssetsManager assetsManager, String gameDataPath) in /Users/silas/Documents/Claude/JibbersModLoader/loader/MelonLoader/MelonLoader/InternalUtils/UnityInformationHandler.cs:line 116
+[15:30:39.039] ------------------------------
+[15:30:39.039] Game Name: Jibbers
+[15:30:39.040] Game Developer: GWorks
+[15:30:39.042] Unity Version: 6000.3.12f1
+[15:30:39.044] Game Version: UNKNOWN
+[15:30:39.046] ------------------------------
+
+[15:30:39.050] [DEBUG] [MelonAssemblyResolver] Setup Successful!
+[15:30:39.052] [DEBUG] Patching MonoMod DetourContext.Dispose...
+[15:30:39.065] [DEBUG] Patched MonoMod DetourContext.Dispose -> IsDisposed
+[15:30:39.361] [DEBUG] Patching AsmResolver Utf8String.Concat(byte[])...
+[15:30:39.391] [DEBUG] Patching Il2CppInterop MethodRewriteContext.UnmangleMethodNameWithSignature...
+[15:30:39.407] [DEBUG] Patching Il2CppInterop Il2CppDetourMethodPatcher.ReportException...
+[15:30:39.421] [DEBUG] Patching Il2CppInterop ClassInjector.RegisterTypeInIl2Cpp...
+[15:30:39.451] [DEBUG] Patched Il2CppInterop ClassInjector.RegisterTypeInIl2Cpp -> FindAbstractMethods
+[15:30:39.451] [DEBUG] Patched Il2CppInterop ClassInjector.RegisterTypeInIl2Cpp -> InjectorHelpers.AddTypeToLookup
+[15:30:39.473] [DEBUG] Patching Il2CppInterop ClassInjector.IsTypeSupported...
+[15:30:39.474] [DEBUG] Patched Il2CppInterop ClassInjector.IsTypeSupported -> Type.IsByRef
+[15:30:39.475] [DEBUG] Patching Il2CppInterop ClassInjector.RewriteType...
+[15:30:39.487] [DEBUG] Patching Il2CppInterop ClassInjector.ConvertMethodInfo...
+[15:30:39.490] [DEBUG] Patched Il2CppInterop ClassInjector.ConvertMethodInfo -> Type.IsByRef
+[15:30:39.494] [DEBUG] Patching Il2CppInterop ILGeneratorEx.EmitObjectToPointer...
+[15:30:39.507] [DEBUG] Patching Il2CppInterop RewriteGlobalContext.AddAssemblyContext...
+[15:30:39.510] [DEBUG] Patching Il2CppInterop RewriteGlobalContext.Dispose...
+[15:30:39.512] [DEBUG] Patching Il2CppInterop RewriteGlobalContext.GetNewAssemblyForOriginal...
+[15:30:39.513] [DEBUG] Patching Il2CppInterop RewriteGlobalContext.TryGetNewTypeForOriginal...
+[15:30:39.515] [DEBUG] Patching Il2CppInterop InjectorHelpers.Setup...
+[15:30:39.538] [DEBUG] GameAssembly slide: 0x14BE04000
+[15:30:39.561] GenericMethod::GetMethod shape from export chain: GenericMethodPointer -> using GenericMethod_GetMethod_Hook
+[15:30:39.565] [DEBUG] Patching Il2CppInterop InjectorHelpers.Setup for macOS symbol resolution...
+[15:30:39.570] GenericMethod::GetMethod shape from export chain: GenericMethodPointer -> using GenericMethod_GetMethod_Hook
+[15:30:39.573] [DEBUG] Patching GenericMethod_GetMethod_Unity6_Hook.FindTargetMethod...
+[15:30:39.588] [DEBUG] Patching GenericMethod_GetMethod_Hook.FindTargetMethod...
+[15:30:39.593] [DEBUG] Patching Class_GetFieldDefaultValue_Hook.FindTargetMethod...
+[15:30:39.595] [DEBUG] Patching Class_FromIl2CppType_Hook.FindTargetMethod...
+[15:30:39.596] [DEBUG] Patching Class_FromName_Hook.FindTargetMethod...
+[15:30:39.603] [DEBUG] il2cpp_resolve_icall is a branch thunk, hooking its target 0x14C6D3F9C
+[15:30:39.603] [DEBUG] Patching il2cpp_resolve_icall...
+[15:30:39.740] Preferences Loaded!
+[15:30:39.744] [DEBUG] Ignoring MelonModule '/Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/CompatibilityLayers/IPA.dll'...
+[15:30:39.744] [DEBUG] Compatibility Layer Loaded: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/CompatibilityLayers/IPA.dll
+
+[15:30:39.757] Loading UserLibs...
+[15:30:39.759] 0 UserLibs loaded.
+
+[15:30:39.759] Loading Plugins...
+[15:30:39.763] 0 Plugins loaded.
+
+[15:30:40.312] [BS DEBUG] Invoke hijacked
+[15:30:40.313] Loading Il2CppAssemblyGenerator...
+[15:30:40.467] [Il2CppAssemblyGenerator] Contacting RemoteAPI...
+[15:30:40.479] [DEBUG] ContactURL = https://api.melonloader.com/api/v1/game/jibbers
+[15:30:40.657] [Il2CppAssemblyGenerator] Game Not Found on RemoteAPI Host (https://api.melonloader.com/api/v1/game/jibbers)
+[15:30:40.657] [Il2CppAssemblyGenerator] RemoteAPI.DumperVersion = null
+[15:30:40.657] [Il2CppAssemblyGenerator] RemoteAPI.ObfuscationRegex = null
+[15:30:40.657] [Il2CppAssemblyGenerator] RemoteAPI.MappingURL = null
+[15:30:40.657] [Il2CppAssemblyGenerator] RemoteAPI.MappingFileSHA512 = null
+[15:30:40.663] [Il2CppAssemblyGenerator] Using GameAssembly: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/Frameworks/GameAssembly.dylib
+[15:30:40.663] [Il2CppAssemblyGenerator] Using Cpp2IL Version: 2022.1.0-pre-release.21
+[15:30:40.664] [Il2CppAssemblyGenerator] Using Il2CppInterop Version = 1.5.1-ci.845+f03c8f4ae507d47ea814f3d11d1ec6b0391c1576
+[15:30:40.664] [Il2CppAssemblyGenerator] Using Unity Dependencies Version = 6000.3.12
+[15:30:40.664] [Il2CppAssemblyGenerator] Using Deobfuscation Regex = null
+[15:30:40.664] [Il2CppAssemblyGenerator] Cpp2IL is up to date.
+[15:30:40.665] [Il2CppAssemblyGenerator] Cpp2IL.Plugin.StrippedCodeRegSupport is up to date.
+[15:30:40.665] [Il2CppAssemblyGenerator] UnityDependencies is up to date.
+[15:30:40.665] [Il2CppAssemblyGenerator] Checking GameAssembly...
+[15:30:40.665] [DEBUG] Last GameAssembly Hash: A9AA78EFBFF2F8FD1BA43AB6D1606A6923A30CE99F326B7A0C33F425F31DB63772148FB40C94B813F20DDDD964BA571414DFDD25763EBE089CAE81FB49A91BDB
+[15:30:40.800] [DEBUG] Current GameAssembly Hash: A9AA78EFBFF2F8FD1BA43AB6D1606A6923A30CE99F326B7A0C33F425F31DB63772148FB40C94B813F20DDDD964BA571414DFDD25763EBE089CAE81FB49A91BDB
+[15:30:40.800] [Il2CppAssemblyGenerator] Assembly is up to date. No Generation Needed.
+
+[15:30:40.801] Loading Mods...
+[15:30:40.801] 0 Mods loaded.
+
+[15:30:40.807] [DEBUG] [MelonAssemblyResolver] Attempting to find Il2Cppmscorlib
+[15:30:40.807] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/net6
+[15:30:40.808] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Il2CppAssemblies
+[15:30:40.809] [DEBUG] [MelonAssemblyResolver] Loading Il2Cppmscorlib from /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Il2CppAssemblies/Il2Cppmscorlib.dll...
+[15:30:40.872] [DEBUG] [MelonAssemblyResolver] Attempting to find UnityEngine.CoreModule
+[15:30:40.872] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/net6
+[15:30:40.872] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Il2CppAssemblies
+[15:30:40.872] [DEBUG] [MelonAssemblyResolver] Loading UnityEngine.CoreModule from /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Il2CppAssemblies/UnityEngine.CoreModule.dll...
+[15:30:41.648] [BS DEBUG] Redirecting il2cpp_runtime_invoke
+[15:30:41.651] [DEBUG] Loading library /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Jibbers.app/Contents/Frameworks/GameAssembly.dylib
+[15:30:41.664] Class::Init not in symbols, using il2cpp_class_has_references substitute -> 0x14C67B6E4
+[15:30:41.664] [DEBUG] GenericMethod_GetMethod_Unity6_Hook: no target from symbols or export chain
+[15:30:41.665] Resolved GenericMethod_GetMethod_Hook from export chain -> 0x14C69FA44 (316 bytes)
+[15:30:41.666] Resolved Class_GetFieldDefaultValue_Hook from export chain -> 0x14C6D91B8 (300 bytes)
+[15:30:41.666] Resolved Class_FromIl2CppType_Hook from export chain -> 0x14C6F0578 (300 bytes)
+[15:30:41.667] Resolved Class_FromName_Hook from export chain -> 0x14C6E4F80 (844 bytes)
+[15:30:41.667] [DEBUG] Using Class::Init: 0x14C67B6E4
+[15:30:41.669] [DEBUG] Using GenericMethod_GetMethod_Hook target: 0x14C69FA44
+[15:30:41.674] [DEBUG] GenericMethod::GetMethod found: 0x14C69FA44
+[15:30:41.679] [DEBUG] Using Class_GetFieldDefaultValue_Hook target: 0x14C6D91B8
+[15:30:41.679] [DEBUG] Class::GetDefaultFieldValue found: 0x14C6D91B8
+[15:30:41.682] [DEBUG] Using Class_FromIl2CppType_Hook target: 0x14C6F0578
+[15:30:41.682] [DEBUG] Class::FromIl2CppType found: 0x14C6F0578
+[15:30:41.682] [DEBUG] Using Class_FromName_Hook target: 0x14C6E4F80
+[15:30:41.682] [DEBUG] Class::FromName found: 0x14C6E4F80
+[15:30:41.703] [DEBUG] [MelonAssemblyResolver] Attempting to find Il2CppSystem.Private.CoreLib
+[15:30:41.703] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/net6
+[15:30:41.703] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Il2CppAssemblies
+[15:30:41.703] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/UserLibs
+[15:30:41.703] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Plugins
+[15:30:41.703] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Mods
+[15:30:41.703] [DEBUG] [MelonAssemblyResolver] Failed to find Il2CppSystem.Private.CoreLib in any of the known search directories
+[15:30:41.709] [Il2CppInterop] Registered mono type MelonLoader.Support.MonoEnumeratorWrapper in il2cpp domain
+[15:30:41.763] [DEBUG] Hooked into static void UnityEngine.SceneManagement.SceneManager::Internal_SceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+[15:30:41.772] [DEBUG] Hooked into static void UnityEngine.SceneManagement.SceneManager::Internal_SceneUnloaded(UnityEngine.SceneManagement.Scene scene)
+[15:30:41.772] Support Module Loaded: /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Dependencies/SupportModules/Il2Cpp.dll
+[15:30:41.772] [DEBUG] Invoking AddUnityDebugLog
+[15:30:41.786] [DEBUG] Invoking MelonHarmonyInit
+[15:30:41.786] [DEBUG] Invoking OnApplicationStart
+[15:30:45.699] [DEBUG] [MelonAssemblyResolver] Attempting to find Il2CppSystem.Private.CoreLib
+[15:30:45.700] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/net6
+[15:30:45.700] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/MelonLoader/Il2CppAssemblies
+[15:30:45.700] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/UserLibs
+[15:30:45.700] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Plugins
+[15:30:45.700] [DEBUG] [MelonAssemblyResolver] Searching directory /Users/silas/Library/Application Support/Steam/steamapps/common/Jibbers Demo/Mods
+[15:30:45.700] [DEBUG] [MelonAssemblyResolver] Failed to find Il2CppSystem.Private.CoreLib in any of the known search directories
+[15:30:45.701] [Il2CppInterop] Registered mono type MelonLoader.Support.SM_Component in il2cpp domain
+[15:30:45.712] [DEBUG] Generating Trampoline for UnityEngine.Transform::SetAsLastSibling
+[15:30:45.715] Registered mono icall UnityEngine.Transform::SetAsLastSibling in il2cpp domain

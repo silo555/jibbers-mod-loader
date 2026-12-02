@@ -1,0 +1,34 @@
+{
+  "mods": [
+    {
+      "id": "candysnow",
+      "name": "Candy Snow",
+      "version": "1.0.0",
+      "author": "silas",
+      "description": "Texture swap: turns the snow surface into pink candy stripes. Cosmetic only, so it stays on online.",
+      "type": "assets",
+      "download": "packages/candysnow-1.0.0.zip",
+      "sha256": "f37b37e8223de8fa6324329e5774b55481833f66ec88905b83b98515a1afcb1f"
+    },
+    {
+      "id": "hello",
+      "name": "Hello Jibbers",
+      "version": "1.0.0",
+      "author": "silas",
+      "description": "Example mod: logs its lifecycle and shows a frame counter in the F1 menu.",
+      "type": "code",
+      "download": "packages/hello-1.0.0.zip",
+      "sha256": "258e70e459604496670cc6fee6b0bd2ae7d5c2343a0e8dc2920e6371b8a8acb0"
+    },
+    {
+      "id": "lowgravity",
+      "name": "Low Gravity",
+      "version": "1.2.1",
+      "author": "silas",
+      "description": "Lower gravity, stronger jumps and faster walking, with a moon-jump switch. Tune it in the F1 menu. Logs each jump's airtime and height. Offline only.",
+      "type": "code",
+      "download": "packages/lowgravity-1.2.1.zip",
+      "sha256": "9e2cf917f3c5499597e71df2331ddaf07bf2d35d7ddf00dbf8992fc10422fe5d"
+    }
+  ]
+}

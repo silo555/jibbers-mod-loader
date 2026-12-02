@@ -1,0 +1,11 @@
+{
+  "id": "candysnow",
+  "name": "Candy Snow",
+  "version": "1.0.0",
+  "author": "silas",
+  "description": "Texture swap: turns the snow surface into pink candy stripes. Cosmetic only, so it stays on online.",
+  "gameVersion": "0.5.2",
+  "dependencies": [],
+  "type": "assets",
+  "onlineSafe": true
+}

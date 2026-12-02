@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>lowgravity</AssemblyName><Version>1.2.1</Version></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../loader/JibbersCore/JibbersCore.csproj" Private="false" /></ItemGroup>
+</Project>
